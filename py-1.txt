@@ -157,13 +157,15 @@ Triple quoted: '''Three single quotes''', """Three double quotes"""   these repr
 
 raw strings r'' or r"", where characters are not escaped 
 
-strings and representations: multi-line strings and raw strings are basically represented as escaped strings underneath. 
+A normal string s ='hello\n' contains a sequence of len(s) --> 6 unicode code points. \n is an escape sequence representing a newline character
+A raw string s = r'hello\n' contains a sequence of len(s) --> 7 unicode code points.  \n is two separate characters \ and n
+
+strings and representations: 
+
 ex: s =  ''' hello how is
 	your day going '''
 
 is internally represented as "hello how is \n your day going".
-
-Similarly the raw string s = r'this is purely \n nonsense' is internally represented as "this is purely \\n nonsense".
 
 Multi-line strings can also be represented in the old C-way of terminating a line with a backslash and return. 
 In this case the underlying representation doesn't have a newline.
