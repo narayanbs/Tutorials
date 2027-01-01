@@ -385,7 +385,7 @@ for ex:
 
 
 ord()
-* Returns the unicode code point of a one character string
+* Returns the unicode code point of a one character string as decimal
 ex:
    ord("a") = 97
 
@@ -396,6 +396,11 @@ ex:
   
 ex: ord('ꁃ') = 41027
     chr(41027) - 'ꁃ'
+
+    hex(ord('ꁃ')) = 0xa043
+    chr(0xa043) - 'ꁃ'
+
+    print('\ua043') - 'ꁃ'
 
 
 Control statements and Loops
