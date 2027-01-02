@@ -334,7 +334,7 @@ Here,
 Define any of these methods and an object is considered a descriptor. If your descriptor implements .__set__() or .__delete__(), then it’s said to be a data descriptor. 
 if it implements just .__get__(), then it's said to be a non-data descriptor.(It is often used for methods)
 
-Now coming back to our temp class variable in the above example. temp is a data descriptor returned by the property funciton.   
+Now coming back to our temp class variable in the above example. temp is a data descriptor returned by the property function.   
 When the value of temp is set as in c.temp = 40, then the runtime invokes the method __set__() in the data descriptor passing the object "c" and value 40 as arguments.
 Similarly when we access temp as in print(c.temp), the runtime invokes __get__() in the data descriptor passing the object "c" and "Celsius" as arguments. 
 
@@ -984,7 +984,35 @@ ex:
 
 Comprehensions - shorthand for creating collections and iterable objects
 ------------------------------------------------------------------------
+comprehensions provide a concise and readable way to create collections (lists, sets, and dictionaries) or generators
+by iterating over an existing iterable and optionally filtering its elements.
+The main purpose is to write less code, make transformations easier, and express data-creation logic clearly.
+
 List comprehension
+Creates a new list by applying an operation to each element of an iterable.
+
+# Without Comprehension 
+
+numbers = [1, 2, 3, 4, 5]
+
+squares = []
+
+for n in numbers:
+    squares.append(n ** 2)
+
+print(squares)
+# [1, 4, 9, 16, 25]
+
+
+# With list comprehension
+numbers = [1, 2, 3, 4, 5]
+
+squares = [n ** 2 for n in numbers]
+
+print(squares)
+# [1, 4, 9, 16, 25]
+
+Anoher example
 
 	[i * 2 for i in range(1, 10)]	----> [2,4,6,8,10,12,14,16,18]
 same as
@@ -1002,6 +1030,16 @@ same as
 
 set comprehension
 
+# Creates a set while automatically eliminating duplicate values.
+numbers = [1, 2, 2, 3, 3, 4, 5]
+
+unique_squares = {n ** 2 for n in numbers}
+
+print(unique_squares)
+# {1, 4, 9, 16, 25}
+
+Another example 
+
 	{i for i in range(1,5)} ---> {1,2,3,4}
 same as
 	s = set()		
@@ -1011,6 +1049,27 @@ same as
 generator comprehension
 
 	g = (i for i in range(5))	--> generator object
+
+
+Comprehension with conditions
+
+For example, suppose you want only even numbers.
+
+# without comprehension 
+numbers = range(1, 11)
+
+even_numbers = []
+
+for n in numbers:
+    if n % 2 == 0:
+        even_numbers.append(n)
+
+# With comprehension
+even_numbers = [n for n in range(1, 11) if n % 2 == 0]
+
+print(even_numbers)
+# [2, 4, 6, 8, 10]
+
 	
 Multi-input comprehension
 
@@ -1046,7 +1105,7 @@ same as
 Nested Comprehension
 You can put comprehension in the output expression of a comprehension
 
-	ex: 
+ex: 
 	[[y*3 for y in range(x)] for x in range(10)]
 same as
 	outer = []
