@@ -108,6 +108,8 @@ for ex:
 class methods don't have access to instance methods or variables. they are primarily used to as factories to create instances.	
 static methods don't have access to either class or instance objects.
 
+In python all methods are inherited by subclasses by default, regardless of whether they are instance methods, class methods, or static methods.
+
 Note: class and static methods can be invoked through the instance. for ex in case of the Student class above, we can do this
 s = Student("Angus")
 s.new_student("Jason")
